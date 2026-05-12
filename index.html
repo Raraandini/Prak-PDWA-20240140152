@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Tracker Pro - Estetik & Fungsional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .active-nav { background: #0891b2; color: white; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3); }
+        .hidden-content { display: none; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 glass-card border-b">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-green-500 bg-clip-text text-transparent">MoneyTracker.</h1>
+            
+            <nav id="mainNav" class="flex p-1 bg-slate-100 rounded-2xl">
+                <button onclick="showPage('transaksi', this)" class="nav-btn active-nav px-6 py-2.5 rounded-xl font-semibold transition-all duration-300">Transaksi</button>
+                <button onclick="showPage('dompet', this)" class="nav-btn px-6 py-2.5 rounded-xl font-semibold transition-all duration-300 text-slate-500 hover:text-slate-700">Dompet</button>
+                <button onclick="showPage('laporan', this)" class="nav-btn px-6 py-2.5 rounded-xl font-semibold transition-all duration-300 text-slate-500 hover:text-slate-700">Laporan</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        
+        <!-- PAGE 1: TRANSAKSI (Halaman Utama) -->
+        <section id="page-transaksi" class="content-section animate-in fade-in duration-500">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Halo, Selamat Datang! 👋</h2>
+                <p class="text-slate-500">Ayo catat dan kelola pengeluaranmu hari ini.</p>
+            </div>
+
+            <!-- Estetik Form Card -->
+            <div class="glass-card rounded-[2rem] shadow-2xl shadow-cyan-100/50 p-8 border-t-4 border-cyan-500">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="p-3 bg-cyan-100 rounded-2xl text-cyan-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-700">Input Data Transaksi</h3>
+                </div>
+                
+                <form id="moneyForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="group">
+                            <label class="block text-sm font-bold text-slate-500 mb-2 group-focus-within:text-cyan-600 transition-colors">Pilih Kategori</label>
+                            <select id="kategori" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-cyan-500 focus:bg-white outline-none transition-all appearance-none cursor-pointer">
+                                <option value="">-- Pilih --</option>
+                                <option value="🍔 Makanan & Minuman">🍔 Makanan & Minuman</option>
+                                <option value="🚗 Transportasi">🚗 Transportasi</option>
+                                <option value="🛍️ Belanja">🛍️ Belanja</option>
+                                <option value="💰 Gaji">💰 Gaji</option>
+                            </select>
+                        </div>
+                        <div class="group">
+                            <label class="block text-sm font-bold text-slate-500 mb-2 group-focus-within:text-cyan-600 transition-colors">Tanggal</label>
+                            <input type="date" id="tanggal" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-cyan-500 focus:bg-white outline-none transition-all cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <label class="block text-sm font-bold text-slate-500 mb-2 group-focus-within:text-cyan-600 transition-colors">Jumlah Saldo (Rp)</label>
+                        <input type="number" id="jumlah" placeholder="0" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-cyan-500 focus:bg-white outline-none transition-all text-2xl font-bold text-cyan-600">
+                    </div>
+
+                    <button type="button" onclick="prosesSimpan()" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-500 hover:to-cyan-400 text-white font-bold py-5 rounded-2xl transition-all shadow-xl shadow-cyan-200 active:scale-95 flex justify-center items-center gap-2">
+                        <span>Konfirmasi & Simpan</span>
+                    </button>
+                </form>
+
+                <!-- HASIL INPUT (LOGIKA PRAKTIKUM) -->
+                <div id="hasilInput" class="mt-12 hidden animate-bounce-in">
+                    <div class="relative overflow-hidden bg-slate-900 rounded-[1.5rem] p-6 text-white">
+                        <div class="absolute top-0 right-0 p-4 opacity-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-cyan-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">Transaksi Berhasil Dicatat</p>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <p class="text-slate-400 text-sm">Kategori</p>
+                                <p id="resKategori" class="text-xl font-bold"></p>
+                            </div>
+                            <div class="md:text-right">
+                                <p class="text-slate-400 text-sm">Waktu Transaksi</p>
+                                <p id="resTanggal" class="text-xl font-bold"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: DOMPET (Konten Dinamis) -->
+        <section id="page-dompet" class="content-section hidden-content">
+            <div class="glass-card rounded-[2rem] p-10 text-center">
+                <div class="text-6xl mb-6">💳</div>
+                <h2 class="text-2xl font-bold mb-4">Manajemen Dompet</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-6 bg-green-50 rounded-2xl border border-green-100">
+                        <p class="text-green-600 font-bold">Total Saldo</p>
+                        <p class="text-3xl font-bold">Rp 12.500.000</p>
+                    </div>
+                    <div class="p-6 bg-red-50 rounded-2xl border border-red-100">
+                        <p class="text-red-600 font-bold">Total Pengeluaran</p>
+                        <p class="text-3xl font-bold">Rp 3.200.000</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: LAPORAN (Konten Dinamis) -->
+        <section id="page-laporan" class="content-section hidden-content">
+            <div class="glass-card rounded-[2rem] p-10">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span>📊</span> Ringkasan Laporan
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl">
+                        <span>Belanja Bulanan</span>
+                        <span class="font-bold text-orange-500">65%</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl">
+                        <span>Tabungan</span>
+                        <span class="font-bold text-green-500">20%</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-slate-50 rounded-xl">
+                        <span>Lainnya</span>
+                        <span class="font-bold text-blue-500">15%</span>
+                    </div>
+                </div>
+                <p class="mt-8 text-sm text-slate-400 italic text-center">Data laporan diperbarui setiap 24 jam.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-slate-400 text-sm">
+        &copy; 2026 Creative Money Tracker. <br>
+        Dibuat untuk Tugas Praktikum dengan ❤️
+    </footer>
+
+    <script>
+        // FUNGSI 1: Navigasi Antar Halaman (Membuat tombol berfungsi)
+        function showPage(pageId, btnElement) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden-content');
+            });
+            
+            // Tampilkan section yang dipilih
+            document.getElementById('page-' + pageId).classList.remove('hidden-content');
+
+            // Reset gaya semua tombol nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-nav');
+                btn.classList.add('text-slate-500');
+            });
+
+            // Aktifkan gaya tombol yang diklik
+            btnElement.classList.add('active-nav');
+            btnElement.classList.remove('text-slate-500');
+        }
+
+        // FUNGSI 2: Logika Form (Tugas Utama Praktikum)
+        function prosesSimpan() {
+            const kategori = document.getElementById('kategori').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const jumlah = document.getElementById('jumlah').value;
+
+            if (!kategori || !tanggal || !jumlah) {
+                alert("Waduh, datanya masih kosong nih! Lengkapi dulu ya.");
+                return;
+            }
+
+            // Tampilkan area hasil
+            const hasilDiv = document.getElementById('hasilInput');
+            hasilDiv.classList.remove('hidden');
+            
+            // POINT UTAMA: Menampilkan data dari atribut select & tanggal
+            document.getElementById('resKategori').innerText = kategori;
+            document.getElementById('resTanggal').innerText = formatIndo(tanggal);
+
+            // Beri feedback visual
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Helper Format Tanggal
+        function formatIndo(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('id-ID', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+    </script>
+</body>
+</html>
